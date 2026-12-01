@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<title>Rendang Minangkabau</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: hero (teks + piring 3D) > filosofi > bahan > cara membuat > tips. Satu tema: serba cokelat. */
+:root{color-scheme:dark;
+--bg:#1d100a;--bg2:#2a180f;--card:#3a2316;--line:#5c3b26;--text:#f4e3cf;--muted:#cdaf92;--accent:#d99a5b;--deep:#130a06;
+--display:'Young Serif',Georgia,serif;--body:'Plus Jakarta Sans',system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{background:var(--bg);color:var(--text);font:16px/1.7 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--deep)}
+*{box-sizing:border-box}
+.wrap{max-width:1120px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--deep);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 16px;padding-block:12px}
+nav b{font:400 1.25rem var(--display);color:var(--accent)}
+nav div{display:flex;flex-wrap:wrap;gap:4px 20px}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem}nav a:hover{color:var(--text)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.4rem,5.2vw,4.1rem)}h2{font-size:clamp(1.8rem,4vw,2.7rem)}h3{font-size:1.2rem}
+p{margin:12px 0;max-width:62ch}
+.muted{color:var(--muted)}
+header{background:radial-gradient(circle at 70% 45%,#5a3520 0,var(--bg) 62%)}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:center;padding-block:40px}
+.hero>*,.cols>*{min-width:0}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{font:700 .95rem var(--body);padding:12px 22px;border-radius:40px;border:1px solid var(--accent);color:var(--text);background:transparent;text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--accent);color:var(--deep)}
+.facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin:32px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.facts dt{font-size:.8rem;color:var(--muted)}.facts dd{margin:0;font:400 1.15rem var(--display)}
+#stage{position:relative;height:clamp(320px,52vw,540px);cursor:grab;touch-action:pan-y}
+#stage:active{cursor:grabbing}#stage canvas{display:block;width:100%;height:100%}
+#fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted)}
+.hint{text-align:center;font-size:.82rem;color:var(--muted);margin:0 auto}
+.tahap{margin:12px auto 0;max-width:420px;text-align:center}
+.seg{display:flex;gap:4px;background:var(--deep);padding:4px;border-radius:40px;border:1px solid var(--line)}
+.seg button{flex:1;border:0;border-radius:40px;background:none;color:var(--muted);font:700 .9rem var(--body);padding:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--deep)}
+#tahapInfo{font-size:.88rem;color:var(--muted);min-height:3.4em;margin:8px auto}
+section{padding-block:64px}.alt{background:var(--bg2)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(4,1fr);margin-top:32px;perspective:1000px}
+.tilt{background:linear-gradient(150deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 18px 30px #0007;transform-style:preserve-3d;transition:transform .2s}
+.tilt>*{transform:translateZ(28px)}.tilt p{font-size:.93rem;color:var(--muted);margin-bottom:0}
+.tilt span{color:var(--accent);font-weight:700;font-size:.85rem}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin:20px 0}
+.porsi{display:flex;align-items:center;gap:12px}
+.porsi button{width:40px;height:40px;border-radius:50%;border:1px solid var(--accent);background:none;color:var(--text);font-size:1.3rem;cursor:pointer}
+.porsi button:disabled{opacity:.35;cursor:default}
+.porsi output{min-width:11ch;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.box ul{list-style:none;padding:0;margin:12px 0 0}
+.box label{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.box input{accent-color:var(--accent);width:17px;height:17px;margin-top:5px;flex:none}
+.box input:checked+span{text-decoration:line-through;opacity:.5}
+ol{list-style:none;padding:0;margin:32px 0 0;counter-reset:s;display:grid;gap:18px;perspective:1200px}
+ol li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 14px 24px #0006;transition:transform .3s}
+ol li:hover{transform:translateZ(24px) rotateX(2deg)}
+ol li::before{content:counter(s);width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font:400 1.5rem var(--display);color:var(--deep);background:var(--accent);box-shadow:0 6px 0 #8a5830}
+ol p{margin:6px 0 0;color:var(--muted)}ol small{color:var(--accent);font-weight:700}
+.tips{grid-template-columns:repeat(3,1fr)}
+footer{background:var(--deep);text-align:center;padding-block:32px;color:var(--muted)}footer p{margin-inline:auto}
+@media(max-width:900px){.hero,.cols{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.tips{grid-template-columns:1fr}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}ol li{grid-template-columns:minmax(0,1fr)}section{padding-block:48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+
+<nav><div class="wrap" style="max-width:1120px;width:100%"><b>Rendang</b><div><a href="#filosofi">Filosofi</a><a href="#bahan">Bahan</a><a href="#cara">Cara Membuat</a><a href="#tips">Tips</a></div></div></nav>
+
+<header><div class="wrap hero">
+ <div>
+  <h1>Rendang, warisan rasa dari Ranah Minang</h1>
+  <p class="muted">Daging sapi yang dimasak perlahan dalam santan dan rempah sampai kuahnya menyusut, warnanya cokelat gelap, dan bumbunya meresap. Masakan khas Minangkabau, Sumatera Barat, ini biasa hadir di perhelatan adat dan hari raya.</p>
+  <div class="btns"><a class="btn solid" href="#bahan">Lihat bahan</a><a class="btn" href="#cara">Cara membuat</a></div>
+  <dl class="facts"><div><dt>Asal</dt><dd>Sumatera Barat</dd></div><div><dt>Waktu masak</dt><dd>± 3–4 jam</dd></div><div><dt>Kesulitan</dt><dd>Sedang</dd></div></dl>
+ </div>
+ <div>
+  <div id="stage" role="img" aria-label="Model 3D sepiring rendang yang dapat diputar"><div id="fallback">Memuat model 3D…</div></div>
+  <p class="hint">Geser piring untuk memutarnya</p>
+  <div class="tahap">
+   <div class="seg" role="group" aria-label="Tahap memasak"><button data-t="0" aria-pressed="false">Gulai</button><button data-t="1" aria-pressed="false">Kalio</button><button data-t="2" aria-pressed="true">Rendang</button></div>
+   <p id="tahapInfo" aria-live="polite"></p>
+  </div>
+ </div>
+</div></header>
+
+<main>
+<section id="filosofi" class="alt"><div class="wrap">
+ <h2>Empat unsur, empat makna</h2>
+ <p class="muted">Dalam tradisi yang sering dituturkan masyarakat Minang, bahan utama rendang melambangkan unsur-unsur masyarakatnya.</p>
+ <div class="grid">
+  <article class="tilt"><span>Dagiang (daging)</span><h3>Niniak mamak</h3><p>Para pemimpin adat yang menaungi kaum dan kemenakan.</p></article>
+  <article class="tilt"><span>Karambia (kelapa)</span><h3>Cadiak pandai</h3><p>Kaum cerdik cendekia yang merekatkan kebersamaan.</p></article>
+  <article class="tilt"><span>Lado (cabai)</span><h3>Alim ulama</h3><p>Tegas dalam mengajarkan nilai-nilai agama.</p></article>
+  <article class="tilt"><span>Pemasak (bumbu)</span><h3>Seluruh masyarakat</h3><p>Beragam unsur yang berpadu menjadi satu kesatuan.</p></article>
+ </div>
+</div></section>
+
+<section id="bahan"><div class="wrap">
+ <h2>Bahan-bahan</h2>
+ <div class="bar"><p class="muted">Atur jumlah porsi, lalu centang bahan yang sudah siap.</p>
+  <div class="porsi"><button id="min" aria-label="Kurangi porsi">−</button><output id="porsi">8 porsi</output><button id="plus" aria-label="Tambah porsi">+</button></div></div>
+ <div class="cols" id="daftar"></div>
+ <p class="muted" style="font-size:.88rem">Garam, cabai, dan bumbu lain tetap perlu dicicipi, terutama saat porsi diubah. Waktu masak juga berubah mengikuti banyaknya masakan.</p>
+</div></section>
+
+<section id="cara" class="alt"><div class="wrap">
+ <h2>Cara membuat</h2>
+ <ol>
+  <li><div><h3>Siapkan daging</h3><small>15 menit</small><p>Potong daging melawan arah serat, sekitar 4 × 5 cm dengan tebal 2–3 cm. Jangan terlalu kecil agar tidak hancur selama dimasak.</p></div></li>
+  <li><div><h3>Haluskan bumbu</h3><small>20 menit</small><p>Haluskan cabai, bawang merah, bawang putih, jahe, kunyit, ketumbar, dan pala. Memarkan lengkuas dan serai. Simpulkan daun kunyit.</p></div></li>
+  <li><div><h3>Masak santan dan bumbu</h3><small>30 menit</small><p>Dalam wajan besar, campur santan, bumbu halus, rempah utuh, daun-daunan, dan asam kandis. Masak dengan api sedang sambil terus diaduk dan ditimba agar santan tidak pecah, sampai mendidih dan harum.</p></div></li>
+  <li><div><h3>Masukkan daging: tahap gulai</h3><small>± 1 jam</small><p>Masukkan daging dan garam. Kecilkan api ke sedang cenderung kecil, lalu aduk berkala. Kuah masih banyak dan berwarna kuning kemerahan.</p></div></li>
+  <li><div><h3>Susutkan: tahap kalio</h3><small>± 1 jam</small><p>Teruskan memasak hingga kuah kental, berminyak, dan kecokelatan. Aduk lebih sering. Jika ingin rendang basah, Anda bisa berhenti di sini.</p></div></li>
+  <li><div><h3>Keringkan: tahap rendang</h3><small>45–90 menit</small><p>Gunakan api kecil. Aduk perlahan dari dasar wajan tanpa menghancurkan daging, sampai bumbu mengering, berwarna cokelat gelap, dan daging empuk.</p></div></li>
+  <li><div><h3>Istirahatkan dan sajikan</h3><small>30 menit</small><p>Angkat dan diamkan agar bumbu makin meresap. Sajikan dengan nasi hangat, daun singkong rebus, dan sambal lado mudo.</p></div></li>
+ </ol>
+</div></section>
+
+<section id="tips"><div class="wrap">
+ <h2>Tips agar berhasil</h2>
+ <div class="grid tips">
+  <article class="tilt"><h3>Pilih daging yang tepat</h3><p>Paha belakang, misalnya gandik atau kelapa, cukup padat sehingga tetap utuh setelah dimasak lama.</p></article>
+  <article class="tilt"><h3>Gunakan santan segar</h3><p>Santan dari kelapa tua memberi rasa gurih dan minyak yang baik untuk mengeringkan rendang.</p></article>
+  <article class="tilt"><h3>Sabar menjaga api</h3><p>Semakin kental kuahnya, semakin mudah gosong. Pakai wajan tebal dan kecilkan api di akhir.</p></article>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap"><p><b>Rendang Minangkabau</b><br>Salero kampuang, rasa yang selalu mengajak pulang. Resep rumahan; takaran dapat disesuaikan dengan selera.</p></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s), tenang=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Bahan: [jumlah untuk 8 porsi, satuan, nama] */
+const data={
+ 'Bahan utama':[[1000,'g','daging sapi (paha belakang)'],[2000,'ml','santan dari ± 3 butir kelapa tua'],[3,'lembar','asam kandis'],[2,'sdt','garam, sesuaikan selera']],
+ 'Bumbu halus':[[200,'g','cabai merah keriting'],[12,'butir','bawang merah'],[6,'siung','bawang putih'],[4,'cm','jahe'],[3,'cm','kunyit'],[2,'sdt','ketumbar sangrai'],[0.5,'butir','pala']],
+ 'Rempah & daun':[[8,'cm','lengkuas, memarkan'],[3,'batang','serai, memarkan'],[6,'lembar','daun jeruk'],[2,'lembar','daun salam'],[2,'lembar','daun kunyit'],[1,'batang','kayu manis kecil'],[3,'butir','cengkeh'],[2,'buah','bunga lawang'],[3,'butir','kapulaga']]};
+const kolom=$('#daftar'), sel=[];
+for(const k in data){const d=document.createElement('div');d.className='box';d.innerHTML='<h3>'+k+'</h3><ul></ul>';
+ data[k].forEach(b=>{const li=document.createElement('li');li.innerHTML='<label><input type="checkbox" id="b'+sel.length+'"><span></span></label>';d.lastChild.append(li);sel.push([li.querySelector('span'),b])});kolom.append(d)}
+let porsi=8;
+function angka(n){const q=Math.round(n*4)/4,u=Math.floor(q),f={0.25:'¼',0.5:'½',0.75:'¾'}[q-u]||'';return (u?u.toLocaleString('id-ID'):'')+f||'¼'}
+function render(){sel.forEach(([el,[n,s,nama]])=>el.textContent=angka(n*porsi/8)+' '+s+' '+nama);$('#porsi').textContent=porsi+' porsi';$('#min').disabled=porsi<=4;$('#plus').disabled=porsi>=24}
+$('#min').onclick=()=>{porsi-=4;render()};$('#plus').onclick=()=>{porsi+=4;render()};render();
+
+if(!tenang&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.tilt').forEach(c=>{
+ c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+x*16+'deg) rotateX('+-y*16+'deg)'};
+ c.onpointerleave=()=>c.style.transform=''});
+
+const tahap=[
+ {info:'Gulai: kuah masih banyak dan encer, warnanya kuning kemerahan.',daging:0xb5652a,kuah:0xd88a2c,tinggi:.42},
+ {info:'Kalio: kuah mengental dan berminyak, warnanya mulai cokelat.',daging:0x7a3b18,kuah:0x93481a,tinggi:.27},
+ {info:'Rendang: kuah sudah kering, bumbu cokelat gelap melekat pada daging.',daging:0x4a2210,kuah:0x35180a,tinggi:.14}];
+let aktif=2, ubah=()=>{};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{aktif=+b.dataset.t;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#tahapInfo').textContent=tahap[aktif].info;ubah()});
+$('#tahapInfo').textContent=tahap[2].info;
+
+const stage=$('#stage');
+let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){$('#fallback').textContent='Model 3D tidak dapat ditampilkan di perangkat ini. Resep tetap bisa dibaca di bawah.';return}
+$('#fallback').remove();
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;stage.append(R.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,.1,100),dunia=new THREE.Group();scene.add(dunia);
+scene.add(new THREE.HemisphereLight(0xffe8cc,0x3a1d0e,.75));
+const sun=new THREE.DirectionalLight(0xfff0dc,.95);sun.position.set(4,8,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.001;
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});scene.add(sun);
+const back=new THREE.PointLight(0xff9a4a,.7,20);back.position.set(-5,3,-4);scene.add(back);
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const col=h=>new THREE.Color(h).convertSRGBToLinear();
+const mat=(h,rough=.6,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:col(h),roughness:rough},o));
+function mesh(g,m,x=0,y=0,z=0){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;dunia.add(o);return o}
+/* piring tanah liat */
+const profil=[[0,0],[2.5,0],[3.15,.14],[3.65,.5],[3.75,.52],[3.72,.58],[3.55,.58],[3.05,.28],[2.5,.18],[0,.18]].map(p=>new THREE.Vector2(p[0],p[1]));
+mesh(new THREE.LatheGeometry(profil,96),mat(0x8d5a38,.35,{side:THREE.DoubleSide}));
+[[3.65,.58,0xd9a870],[2.62,.2,0xb98055]].forEach(([r,y,c])=>{mesh(new THREE.TorusGeometry(r,.035,8,120),mat(c,.4),0,y).rotation.x=Math.PI/2});
+/* kuah */
+const mKuah=mat(tahap[2].kuah,.22),kuah=mesh(new THREE.CylinderGeometry(2.45,2.4,1,72),mKuah,0,.18);
+/* potongan daging */
+function noise(x,y,z){return Math.sin(x*7.1+y*3.3)*Math.sin(y*6.7+z*4.1)*Math.sin(z*7.9+x*2.7)}
+const mDaging=mat(tahap[2].daging,.42),mSerpih=mat(tahap[2].kuah,.7);
+function daging(x,y,z,s){const g=new THREE.BoxGeometry(1.25,.72,1,18,12,14),p=g.attributes.position,v=new THREE.Vector3(),off=rnd()*9;
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const c=new THREE.Vector3(Math.max(-.42,Math.min(.42,v.x)),Math.max(-.16,Math.min(.16,v.y)),Math.max(-.3,Math.min(.3,v.z))),d=v.clone().sub(c);
+  if(d.length()>0)d.setLength(Math.min(d.length(),.22));v.copy(c).add(d);
+  v.multiplyScalar(1+noise(v.x+off,v.y,v.z)*.09+noise(v.x*2.6,v.y*2.6+off,v.z*2.6)*.04);p.setXYZ(i,v.x,v.y,v.z)}
+ g.computeVertexNormals();const m=mesh(g,mDaging,x,y,z);m.scale.setScalar(s);m.rotation.set((rnd()-.5)*.35,rnd()*6.3,(rnd()-.5)*.35);return m}
+for(let i=0;i<6;i++){const a=i/6*6.283+.2;daging(Math.cos(a)*1.45,.62,Math.sin(a)*1.45,.95+rnd()*.12)}
+daging(-.45,.68,.2,1);daging(.55,.66,-.25,.95);daging(.05,1.22,.05,.98);
+/* serundeng bumbu */
+const butir=new THREE.DodecahedronGeometry(.07,0);
+for(let i=0;i<240;i++){const a=rnd()*6.283,r=Math.sqrt(rnd())*2.3;mesh(butir,mSerpih,Math.cos(a)*r,.34+rnd()*.05,Math.sin(a)*r).scale.setScalar(.4+rnd())}
+/* daun jeruk, cabai, bunga lawang, kayu manis */
+function daun(x,y,z,ry){const s=new THREE.Shape();s.moveTo(-.55,0);s.quadraticCurveTo(0,.42,.55,0);s.quadraticCurveTo(0,-.42,-.55,0);
+ const m=mesh(new THREE.ShapeGeometry(s,20),mat(0x6b6a2a,.55,{side:THREE.DoubleSide}),x,y,z);m.rotation.set(-1.45,.12,ry);
+ const t=new THREE.Mesh(new THREE.BoxGeometry(1,.018,.018),mat(0xb39a55,.6));m.add(t)}
+daun(.12,1.66,.15,.5);daun(-.15,1.63,-.12,2.4);daun(2.15,.5,.5,1.3);
+function cabai(x,y,z,ry){const k=new THREE.CatmullRomCurve3([[-.6,0,0],[-.2,.07,.1],[.25,.05,.06],[.65,.1,-.18]].map(a=>new THREE.Vector3(...a)));
+ const g=new THREE.TubeGeometry(k,40,.12,12),p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const j=Math.floor(i/13)/40,c=k.getPointAt(j),w=Math.max(.04,1-Math.pow(j,3));p.setXYZ(i,c.x+(p.getX(i)-c.x)*w,c.y+(p.getY(i)-c.y)*w,c.z+(p.getZ(i)-c.z)*w)}
+ g.computeVertexNormals();const m=mesh(g,mat(0x9c2f14,.3),x,y,z);m.rotation.y=ry;
+ const t=new THREE.Mesh(new THREE.CylinderGeometry(.04,.12,.24,10),mat(0x6e5a24));t.position.set(-.68,0,0);t.rotation.z=1.57;m.add(t)}
+cabai(.3,1.72,.05,-.5);cabai(-1.9,.55,1.15,.7);
+function lawang(x,y,z){const g=new THREE.Group(),m=mat(0xa5622f,.8);for(let i=0;i<8;i++){const a=i*.785,o=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),m);o.scale.set(1.7,.45,.6);o.position.set(Math.cos(a)*.2,0,Math.sin(a)*.2);o.rotation.y=-a;o.castShadow=true;g.add(o)}g.position.set(x,y,z);dunia.add(g)}
+lawang(1.1,.42,2);lawang(-.62,1.2,.75);
+[[-1.2,.42,-1.95,.5],[-.95,.46,-2.02,.7]].forEach(([x,y,z,a])=>{mesh(new THREE.CylinderGeometry(.1,.1,1.2,14),mat(0x9a5a30,.85),x,y,z).rotation.set(0,a,1.57)});
+/* alas bayangan */
+const alas=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.ShadowMaterial({opacity:.4}));alas.rotation.x=-Math.PI/2;alas.position.y=-.02;alas.receiveShadow=true;scene.add(alas);
+
+let rx=0,putar=.4,laju=0,tahan=false,lx=0,ly=0,tampak=true;
+stage.onpointerdown=e=>{tahan=true;lx=e.clientX;ly=e.clientY;stage.setPointerCapture(e.pointerId)};
+stage.onpointermove=e=>{if(!tahan)return;laju=(e.clientX-lx)*.008;putar+=laju;rx=Math.max(-.2,Math.min(.5,rx+(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY};
+stage.onpointerup=stage.onpointercancel=()=>tahan=false;
+function ukur(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;
+ const jarak=Math.max(13.2,15/(w/h)*.98);cam.position.set(0,jarak*.55,jarak*.84);cam.lookAt(0,.55,0);cam.updateProjectionMatrix()}
+new ResizeObserver(ukur).observe(stage);ukur();
+if('IntersectionObserver'in window)new IntersectionObserver(e=>tampak=e[0].isIntersecting).observe(stage);
+const tD=col(tahap[2].daging),tK=col(tahap[2].kuah);let tT=tahap[2].tinggi,tinggi=tT;
+ubah=()=>{tD.copy(col(tahap[aktif].daging));tK.copy(col(tahap[aktif].kuah));tT=tahap[aktif].tinggi};
+(function loop(){requestAnimationFrame(loop);if(!tampak)return;
+ if(!tahan){putar+=laju+(tenang?0:.0025);laju*=.93}
+ dunia.rotation.set(rx,0,0);dunia.rotateY(putar);
+ mDaging.color.lerp(tD,.05);mKuah.color.lerp(tK,.05);mSerpih.color.copy(mKuah.color);
+ tinggi+=(tT-tinggi)*.05;kuah.scale.y=tinggi;kuah.position.y=.18+tinggi/2;
+ R.render(scene,cam)})();
+})();
+</script>
+</body>
+</html>
